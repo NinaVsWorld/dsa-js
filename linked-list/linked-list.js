@@ -10,17 +10,34 @@ class LinkedList {
         // if the head node's value and next are null, set value
         if (this.head.value === null && this.head.nextNode === null) {
             this.head.value = value;
-            return; // return the node/head??
+            return this.head; // return the node/head??
         }
 
-        // if head nextNode is not null, loop until we find one that's null, then append
-        while (this.head.nextNode !== null) {
-            this.head = this.head.nextNode;
+        // traversal pointer; must always keep track of the "true" head
+        let current = this.head;
+
+        // if current nextNode is not null, loop until we find one that's null, then append
+        while (current.nextNode !== null) {
+            current = current.nextNode;
         }
 
         const newNode = new Node();
         newNode.value = value;
-        this.head.nextNode = newNode;
-        return; // return new node??
+        current.nextNode = newNode;
+        return newNode; // return new node??
+    }
+
+    prepend(value) {
+        const newHead = new Node();
+        newHead.value = value;
+
+        // create temp pointer to point to current head
+        const temp = this.head;
+
+        // set head pointer to newNode
+        this.head = newHead;
+
+        // set head nextNode to temp (old head)
+        this.head.nextNode = temp;
     }
 }
