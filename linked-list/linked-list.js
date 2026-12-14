@@ -1,4 +1,9 @@
-import { Node } from "./node.js";
+class Node {
+    constructor() {
+        this.value = null;
+        this.nextNode = null;
+    }
+}
 
 export class LinkedList {
     constructor() {
