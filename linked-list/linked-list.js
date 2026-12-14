@@ -7,15 +7,17 @@ class Node {
 
 export class LinkedList {
   constructor() {
-    // value and pointer are null, as default
-    this.head = new Node();
+    // head pointer is null, as default
+    this.head = null;
   }
 
   append(value) {
     // if the head node's value and next are null, set value
-    if (this.head.value === null && this.head.nextNode === null) {
-      this.head.value = value;
-      return this.head; // return the node/head??
+    if (this.head === null) {
+      const newNode = new Node();
+      newNode.value = value;
+      this.head = newNode;
+      return this.head;
     }
 
     // traversal pointer; must always keep track of the "true" head
@@ -61,16 +63,16 @@ export class LinkedList {
   }
 
   head() {
-    if (this.head.value === null && this.head.nextNode === null) return;
+    if (this.head === null) return;
     return this.head;
   }
 
   tail() {
-    if (this.head.value === null && this.head.nextNode === null) return;
+    if (this.head === null) return;
     let current = this.head;
 
     while (current.nextNode !== null) {
-        current = current.nextNode;
+      current = current.nextNode;
     }
 
     return current;
