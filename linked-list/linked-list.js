@@ -1,6 +1,6 @@
 import { Node } from "./node.js";
 
-class LinkedList {
+export class LinkedList {
     constructor() {
         // value and pointer are null, as default
         this.head = new Node();
@@ -39,5 +39,19 @@ class LinkedList {
 
         // set head nextNode to temp (old head)
         this.head.nextNode = temp;
+        return this.head;
+    }
+
+    size() {
+        let count = 0;
+        let current = this.head;
+
+        // loop while the node isn't null
+        while (current !== null) {
+            count++;
+            current = current.nextNode;
+        }
+
+        return count;
     }
 }
