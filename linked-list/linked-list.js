@@ -18,19 +18,18 @@ export class LinkedList {
       newNode.value = value;
       this._head = newNode;
       return;
-    }
-    else {
-        // traversal pointer; must always keep track of the "true" head
-        let current = this._head;
+    } else {
+      // traversal pointer; must always keep track of the "true" head
+      let current = this._head;
 
-        // if current nextNode is not null, loop until we find one that's null, then append
-        while (current.nextNode !== null) {
+      // if current nextNode is not null, loop until we find one that's null, then append
+      while (current.nextNode !== null) {
         current = current.nextNode;
-        }
+      }
 
-        const newNode = new Node();
-        newNode.value = value;
-        current.nextNode = newNode;
+      const newNode = new Node();
+      newNode.value = value;
+      current.nextNode = newNode;
     }
   }
 
@@ -140,7 +139,7 @@ export class LinkedList {
 
   insertAt(index, ...values) {
     if (index < 0 || index > this.size()) {
-        throw new RangeError('Index out of bounds');
+      throw new RangeError("Index out of bounds");
     }
 
     let currentIndex = 0;
@@ -152,49 +151,31 @@ export class LinkedList {
 
     // index = 0 case
     if (index === 0) {
-        for (let i = values.length - 1; i >= 0; i--) {
-            this.prepend(values[i]);
-        }
-    }
-    else {
-        while (currentIndex < index) {
-            before = current;
-            current = current.nextNode;
-            currentIndex++;
-        }
+      for (let i = values.length - 1; i >= 0; i--) {
+        this.prepend(values[i]);
+      }
+    } else {
+      while (currentIndex < index) {
+        before = current;
+        current = current.nextNode;
+        currentIndex++;
+      }
 
-        // insert new node(s) between before and current
-        for (const value of values) {
-            const newNode = new Node();
-            newNode.value = value;
+      // insert new node(s) between before and current
+      for (const value of values) {
+        const newNode = new Node();
+        newNode.value = value;
 
-            before.nextNode = newNode;
-            before = newNode;
-            before.nextNode = current;
-        }
+        before.nextNode = newNode;
+        before = newNode;
+        before.nextNode = current;
+      }
     }
   }
 
-  /**
-   * 
-   * prepend(value) {
-    const newHead = new Node();
-    newHead.value = value;
-
-    // create temp pointer to point to current head
-    const temp = this._head;
-
-    // set head pointer to newNode
-    this._head = newHead;
-
-    // set head nextNode to temp (old head)
-    this._head.nextNode = temp;
-  }} index 
-   */
-
   removeAt(index) {
     if (index < 0 || index >= this.size()) {
-        throw new RangeError('Index out of bounds');
+      throw new RangeError("Index out of bounds");
     }
 
     let currentIndex = 0;
@@ -204,18 +185,17 @@ export class LinkedList {
 
     // index = 0 case
     if (index === 0) {
-        this._head = current.nextNode;
-        current.nextNode = null;
-    }
-    else {
-        while (currentIndex < index) {
-            before = current;
-            current = current.nextNode;
-            currentIndex++;
-        }
+      this._head = current.nextNode;
+      current.nextNode = null;
+    } else {
+      while (currentIndex < index) {
+        before = current;
+        current = current.nextNode;
+        currentIndex++;
+      }
 
-        before.nextNode = current.nextNode;
-        current.nextNode = null;
+      before.nextNode = current.nextNode;
+      current.nextNode = null;
     }
   }
 }
