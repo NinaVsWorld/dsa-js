@@ -78,8 +78,14 @@ numList.insertAt(7, 4);
 // creates a newNode and inserts at the back of the list (basically an append)
 console.log(numList.toString());
 
+// returns 4
+console.log(numList.tail());
+
 const emptyList = new LinkedList();
 emptyList.insertAt(0, 10, 11);
 
 // returns 10 -> 11
 console.log(emptyList.toString());
+
+// returns 10
+console.log(emptyList.head());
