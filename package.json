@@ -1,0 +1,21 @@
+{
+  "name": "dsa",
+  "version": "1.0.0",
+  "description": "* Merge Sort - CS50 Shorts [https://www.youtube.com/watch?v=Ns7tGNbtvV4&t=31s](url)",
+  "main": "fibonacci.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NinaVsWorld/dsa-js.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/NinaVsWorld/dsa-js/issues"
+  },
+  "homepage": "https://github.com/NinaVsWorld/dsa-js#readme"
+}
