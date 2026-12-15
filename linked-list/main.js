@@ -50,3 +50,36 @@ list.removeAt(0);
 
 // removes kangaroo
 console.log(list.toString());
+
+// inserts at 0th index
+list.insertAt(0, 10, 11);
+
+// 10 is the new head
+console.log(list.toString());
+
+// --- NEW LIST TO TEST ---
+const numList = new LinkedList();
+numList.append(1);
+numList.append(2);
+numList.append(3);
+
+numList.insertAt(1, 10, 11);
+
+// returns 1 -> 10 -> 11 -> 2 -> 3
+console.log(numList.toString());
+
+numList.insertAt(0, 5, 6);
+
+// returns 5 -> 6 -> 1 -> 10 -> 11 -> 2 -> 3
+console.log(numList.toString());
+
+numList.insertAt(7, 4);
+
+// creates a newNode and inserts at the back of the list (basically an append)
+console.log(numList.toString());
+
+const emptyList = new LinkedList();
+emptyList.insertAt(0, 10, 11);
+
+// returns 10 -> 11
+console.log(emptyList.toString());

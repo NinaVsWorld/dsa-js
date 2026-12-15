@@ -138,6 +138,60 @@ export class LinkedList {
     return nodeString;
   }
 
+  insertAt(index, ...values) {
+    if (index < 0 || index > this.size()) {
+        throw new RangeError('Index out of bounds');
+    }
+
+    let currentIndex = 0;
+    let before = null;
+    let current = this._head;
+
+    // if values array is empty, do nothing
+    if (values.length <= 0) return;
+
+    // index = 0 case
+    if (index === 0) {
+        for (let i = values.length - 1; i >= 0; i--) {
+            this.prepend(values[i]);
+        }
+    }
+    else {
+        while (currentIndex < index) {
+            before = current;
+            current = current.nextNode;
+            currentIndex++;
+        }
+
+        // insert new node(s) between before and current
+        for (const value of values) {
+            const newNode = new Node();
+            newNode.value = value;
+
+            before.nextNode = newNode;
+            before = newNode;
+            before.nextNode = current;
+        }
+    }
+  }
+
+  /**
+   * 
+   * prepend(value) {
+    const newHead = new Node();
+    newHead.value = value;
+
+    // create temp pointer to point to current head
+    const temp = this._head;
+
+    // set head pointer to newNode
+    this._head = newHead;
+
+    // set head nextNode to temp (old head)
+    this._head.nextNode = temp;
+  }} index 
+   */
+
   removeAt(index) {
     if (index < 0 || index >= this.size()) {
         throw new RangeError('Index out of bounds');
