@@ -84,10 +84,10 @@ export class LinkedList {
     let count = 0;
     let current = this._head;
     while (count < index) {
-        // early exit if the current node is null (end of linked list)
-        if (current === null) return;
-        current = current.nextNode;
-        count++;
+      // early exit if the current node is null (end of linked list)
+      if (current === null) return;
+      current = current.nextNode;
+      count++;
     }
 
     if (current === null) return;
@@ -106,8 +106,8 @@ export class LinkedList {
   contains(value) {
     let current = this._head;
     while (current !== null) {
-        if (current.value === value) return true;
-        current = current.nextNode;
+      if (current.value === value) return true;
+      current = current.nextNode;
     }
     return false;
   }
@@ -116,26 +116,26 @@ export class LinkedList {
     let current = this._head;
     let index = 0;
     while (current !== null) {
-        if (current.value === value) return index;
-        current = current.nextNode;
-        index++;
+      if (current.value === value) return index;
+      current = current.nextNode;
+      index++;
     }
     return -1;
   }
 
   toString() {
     let current = this._head;
-    let nodeString = '';
+    let nodeString = "";
 
     // return empty string if list is empty
     if (current === null) return nodeString;
 
     while (current !== null) {
-        nodeString += `( ${current.value} ) -> `;
-        current = current.nextNode;
+      nodeString += `( ${current.value} ) -> `;
+      current = current.nextNode;
     }
 
-    nodeString += 'null';
-    return (nodeString);
+    nodeString += "null";
+    return nodeString;
   }
 }

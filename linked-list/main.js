@@ -28,14 +28,14 @@ console.log(list.tail());
 console.log(list.size());
 
 // returns true
-console.log(list.contains('snake'));
+console.log(list.contains("snake"));
 
 // returns false
-console.log(list.contains('rabbit'));
+console.log(list.contains("rabbit"));
 
 // returns index 1 (since dog was popped)
-console.log(list.findIndex('parrot'));
+console.log(list.findIndex("parrot"));
 
-list.prepend('kangaroo');
+list.prepend("kangaroo");
 // returns kangaroo
 console.log(list.head());
