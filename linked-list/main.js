@@ -37,5 +37,16 @@ console.log(list.contains("rabbit"));
 console.log(list.findIndex("parrot"));
 
 list.prepend("kangaroo");
+
 // returns kangaroo
 console.log(list.head());
+
+list.removeAt(2);
+
+// removes parrot
+console.log(list.toString());
+
+list.removeAt(0);
+
+// removes kangaroo
+console.log(list.toString());

@@ -19,19 +19,19 @@ export class LinkedList {
       this._head = newNode;
       return;
     }
+    else {
+        // traversal pointer; must always keep track of the "true" head
+        let current = this._head;
 
-    // traversal pointer; must always keep track of the "true" head
-    let current = this._head;
+        // if current nextNode is not null, loop until we find one that's null, then append
+        while (current.nextNode !== null) {
+        current = current.nextNode;
+        }
 
-    // if current nextNode is not null, loop until we find one that's null, then append
-    while (current.nextNode !== null) {
-      current = current.nextNode;
+        const newNode = new Node();
+        newNode.value = value;
+        current.nextNode = newNode;
     }
-
-    const newNode = new Node();
-    newNode.value = value;
-    current.nextNode = newNode;
-    return; // return new node??
   }
 
   prepend(value) {
@@ -46,7 +46,6 @@ export class LinkedList {
 
     // set head nextNode to temp (old head)
     this._head.nextNode = temp;
-    return;
   }
 
   size() {
@@ -137,5 +136,32 @@ export class LinkedList {
 
     nodeString += "null";
     return nodeString;
+  }
+
+  removeAt(index) {
+    if (index < 0 || index >= this.size()) {
+        throw new RangeError('Index out of bounds');
+    }
+
+    let currentIndex = 0;
+    // keeps track of previous node
+    let before = null;
+    let current = this._head;
+
+    // index = 0 case
+    if (index === 0) {
+        this._head = current.nextNode;
+        current.nextNode = null;
+    }
+    else {
+        while (currentIndex < index) {
+            before = current;
+            current = current.nextNode;
+            currentIndex++;
+        }
+
+        before.nextNode = current.nextNode;
+        current.nextNode = null;
+    }
   }
 }
