@@ -17,7 +17,7 @@ export class LinkedList {
       const newNode = new Node();
       newNode.value = value;
       this.head = newNode;
-      return this.head;
+      return;
     }
 
     // traversal pointer; must always keep track of the "true" head
@@ -31,7 +31,7 @@ export class LinkedList {
     const newNode = new Node();
     newNode.value = value;
     current.nextNode = newNode;
-    return newNode; // return new node??
+    return; // return new node??
   }
 
   prepend(value) {
@@ -46,7 +46,7 @@ export class LinkedList {
 
     // set head nextNode to temp (old head)
     this.head.nextNode = temp;
-    return this.head;
+    return;
   }
 
   size() {
@@ -76,5 +76,39 @@ export class LinkedList {
     }
 
     return current;
+  }
+
+  at(index) {
+    if (index < 0) return;
+
+    let count = 0;
+    let current = this.head;
+    while (count < index) {
+        // early exit if the current node is null (end of linked list)
+        if (current === null) return;
+        current = current.nextNode;
+        count++;
+    }
+
+    if (current === null) return;
+    return current.value;
+  }
+
+  pop() {
+    let current = this.head;
+    if (current === null) return;
+
+    // set head to current nextNode
+    this.head = current.nextNode;
+    return current.value;
+  }
+
+  contains(value) {
+    let current = this.head;
+    while (current !== null) {
+        if (current.value === value) return true;
+        current = current.nextNode;
+    }
+    return false;
   }
 }
