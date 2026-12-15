@@ -8,20 +8,20 @@ class Node {
 export class LinkedList {
   constructor() {
     // head pointer is null, as default
-    this.head = null;
+    this._head = null;
   }
 
   append(value) {
     // if the head node's value and next are null, set value
-    if (this.head === null) {
+    if (this._head === null) {
       const newNode = new Node();
       newNode.value = value;
-      this.head = newNode;
+      this._head = newNode;
       return;
     }
 
     // traversal pointer; must always keep track of the "true" head
-    let current = this.head;
+    let current = this._head;
 
     // if current nextNode is not null, loop until we find one that's null, then append
     while (current.nextNode !== null) {
@@ -39,19 +39,19 @@ export class LinkedList {
     newHead.value = value;
 
     // create temp pointer to point to current head
-    const temp = this.head;
+    const temp = this._head;
 
     // set head pointer to newNode
-    this.head = newHead;
+    this._head = newHead;
 
     // set head nextNode to temp (old head)
-    this.head.nextNode = temp;
+    this._head.nextNode = temp;
     return;
   }
 
   size() {
     let count = 0;
-    let current = this.head;
+    let current = this._head;
 
     // loop while the node isn't null
     while (current !== null) {
@@ -63,26 +63,26 @@ export class LinkedList {
   }
 
   head() {
-    if (this.head === null) return;
-    return this.head;
+    if (this._head === null) return;
+    return this._head.value;
   }
 
   tail() {
-    if (this.head === null) return;
-    let current = this.head;
+    if (this._head === null) return;
+    let current = this._head;
 
     while (current.nextNode !== null) {
       current = current.nextNode;
     }
 
-    return current;
+    return current.value;
   }
 
   at(index) {
     if (index < 0) return;
 
     let count = 0;
-    let current = this.head;
+    let current = this._head;
     while (count < index) {
         // early exit if the current node is null (end of linked list)
         if (current === null) return;
@@ -95,16 +95,16 @@ export class LinkedList {
   }
 
   pop() {
-    let current = this.head;
+    let current = this._head;
     if (current === null) return;
 
     // set head to current nextNode
-    this.head = current.nextNode;
+    this._head = current.nextNode;
     return current.value;
   }
 
   contains(value) {
-    let current = this.head;
+    let current = this._head;
     while (current !== null) {
         if (current.value === value) return true;
         current = current.nextNode;
@@ -113,7 +113,7 @@ export class LinkedList {
   }
 
   findIndex(value) {
-    let current = this.head;
+    let current = this._head;
     let index = 0;
     while (current !== null) {
         if (current.value === value) return index;
@@ -121,5 +121,21 @@ export class LinkedList {
         index++;
     }
     return -1;
+  }
+
+  toString() {
+    let current = this._head;
+    let nodeString = '';
+
+    // return empty string if list is empty
+    if (current === null) return nodeString;
+
+    while (current !== null) {
+        nodeString += `( ${current.value} ) -> `;
+        current = current.nextNode;
+    }
+
+    nodeString += 'null';
+    return (nodeString);
   }
 }

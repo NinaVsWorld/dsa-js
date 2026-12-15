@@ -10,4 +10,32 @@ list.append("hamster");
 list.append("snake");
 list.append("turtle");
 
-console.log(list);
+console.log(list.toString());
+
+// returns hamster
+console.log(list.at(3));
+
+// returns dog
+console.log(list.pop());
+
+// returns cat
+console.log(list.head());
+
+// returns turtle
+console.log(list.tail());
+
+// returns 5 (since dog was popped)
+console.log(list.size());
+
+// returns true
+console.log(list.contains('snake'));
+
+// returns false
+console.log(list.contains('rabbit'));
+
+// returns index 1 (since dog was popped)
+console.log(list.findIndex('parrot'));
+
+list.prepend('kangaroo');
+// returns kangaroo
+console.log(list.head());
