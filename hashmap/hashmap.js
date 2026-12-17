@@ -27,6 +27,10 @@ class HashMap {
     // has the key to determine the bucket
     const index = this.hash(key);
 
+    if (index < 0 || index >= buckets.length) {
+      throw new Error("Trying to access index out of bounds");
+    }
+
     // case 1: the bucket is null
     if (this.buckets[index] === null) {
       // create a new linked list and append
@@ -56,6 +60,10 @@ class HashMap {
   get(key) {
     const index = this.hash(key);
 
+    if (index < 0 || index >= buckets.length) {
+      throw new Error("Trying to access index out of bounds");
+    }
+
     // case 1: bucket is empty
     if (this.buckets[index] === null) return;
 
@@ -63,5 +71,31 @@ class HashMap {
     const list = this.buckets[index];
     const foundKey = list.find(key);
     return foundKey ? foundKey.value : undefined;
+  }
+
+  has(key) {
+    const index = this.hash(key);
+
+    if (index < 0 || index >= buckets.length) {
+      throw new Error("Trying to access index out of bounds");
+    }
+
+    // case 1: bucket is empty
+    if (this.buckets[index] === null) return false;
+
+    // case 2: bucket isn't null
+    const list = this.buckets[index];
+    const foundKey = list.find(key);
+    return foundKey ? true : false;
+  }
+
+  // remove(key)
+
+  length() {
+    return this.entries;
+  }
+
+  clear() {
+    
   }
 }
