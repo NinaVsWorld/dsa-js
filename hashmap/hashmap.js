@@ -1,8 +1,11 @@
+import { HashList } from "./hashlist";
+
 class HashMap {
     constructor() {
         this.loadFactor = 0.75;
         this.capacity = 16;
-        this.bucket = new Array(this.capacity).fill(null);
+        this.buckets = new Array(this.capacity).fill(null);
+        this.entries = 0;
     }
 
     // takes a string key
@@ -21,10 +24,30 @@ class HashMap {
     }
 
     set(key, value) {
-        // if key is already in the hashmap, overwrite the old value with a new one
+        // has the key to determine the bucket
+        const index = this.hash(key);
 
-        // otherwise set a new node
+        // case 1: the bucket is null
+        if (this.buckets[index] === null) {
+            // create a new linked list and append
+            const list = new HashList();
+            list.append(key, value);
+            this.buckets[index] = list;
+            this.entries++;
+        }
 
-
+        // case 2: bucket isn't null
+        else {
+            const list = this.buckets[index];
+            // find the key in the linked list
+            const foundKey = list.find(key);
+            // if key is already in the hashmap, overwrite the old value with a new one
+            if (foundKey) {
+                foundKey.value = value;
+            } else {
+                list.append(key, value);
+                this.entries++;
+            }
+        }
     }
 }
