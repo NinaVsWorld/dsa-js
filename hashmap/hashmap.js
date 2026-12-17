@@ -129,4 +129,19 @@ class HashMap {
     }
     return valuesArr;
   }
+
+  entries() {
+    const pairs = [];
+    for (const bucket of this.buckets) {
+      if (bucket === null) continue;
+
+      let current = bucket._head;
+      while (current !== null) {
+        const pair = [current.key, current.value];
+        pairs.push(pair);
+        current = current.next;
+      }
+    }
+    return pairs;
+  }
 }
