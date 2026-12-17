@@ -114,4 +114,19 @@ class HashMap {
     }
     return keysArr;
   }
+
+  values() {
+    const valuesArr = [];
+    for (const bucket of this.buckets) {
+      if (bucket === null) continue;
+
+      // loop thru bucket list
+      let current = bucket._head;
+      while (current !== null) {
+        valuesArr.push(current.value);
+        current = current.next;
+      }
+    }
+    return valuesArr;
+  }
 }
