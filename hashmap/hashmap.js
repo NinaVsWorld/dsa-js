@@ -1,53 +1,67 @@
 import { HashList } from "./hashlist";
 
 class HashMap {
-    constructor() {
-        this.loadFactor = 0.75;
-        this.capacity = 16;
-        this.buckets = new Array(this.capacity).fill(null);
-        this.entries = 0;
+  constructor() {
+    this.loadFactor = 0.75;
+    this.capacity = 16;
+    this.buckets = new Array(this.capacity).fill(null);
+    this.entries = 0;
+  }
+
+  // takes a string key
+  hash(key) {
+    let hashCode = 0;
+
+    const primeNumber = 31;
+    for (let i = 0; i < key.length; i++) {
+      hashCode = primeNumber * hashCode + key.charCodeAt(i);
+
+      // modulo hash code on every iteration to stay in the bounds of num of buckets
+      hashCode = hashCode % this.capacity;
     }
 
-    // takes a string key
-    hash(key) {
-        let hashCode = 0;
+    return hashCode;
+  }
 
-        const primeNumber = 31;
-        for (let i = 0; i < key.length; i++) {
-            hashCode = primeNumber * hashCode + key.charCodeAt(i);
+  set(key, value) {
+    // has the key to determine the bucket
+    const index = this.hash(key);
 
-            // modulo hash code on every iteration to stay in the bounds of num of buckets
-            hashCode = hashCode % this.capacity;
-        }
-
-        return hashCode;
+    // case 1: the bucket is null
+    if (this.buckets[index] === null) {
+      // create a new linked list and append
+      const list = new HashList();
+      list.append(key, value);
+      this.buckets[index] = list;
+      this.entries++;
     }
 
-    set(key, value) {
-        // has the key to determine the bucket
-        const index = this.hash(key);
-
-        // case 1: the bucket is null
-        if (this.buckets[index] === null) {
-            // create a new linked list and append
-            const list = new HashList();
-            list.append(key, value);
-            this.buckets[index] = list;
-            this.entries++;
-        }
-
-        // case 2: bucket isn't null
-        else {
-            const list = this.buckets[index];
-            // find the key in the linked list
-            const foundKey = list.find(key);
-            // if key is already in the hashmap, overwrite the old value with a new one
-            if (foundKey) {
-                foundKey.value = value;
-            } else {
-                list.append(key, value);
-                this.entries++;
-            }
-        }
+    // case 2: bucket isn't null
+    else {
+      const list = this.buckets[index];
+      // find the key in the linked list
+      const foundKey = list.find(key);
+      // if key is already in the hashmap, overwrite the old value with a new one
+      if (foundKey) {
+        foundKey.value = value;
+      } else {
+        list.append(key, value);
+        this.entries++;
+      }
     }
+
+    // handle resizing later
+  }
+
+  get(key) {
+    const index = this.hash(key);
+
+    // case 1: bucket is empty
+    if (this.buckets[index] === null) return;
+
+    // case 2: bucket isn't null
+    const list = this.buckets[index];
+    const foundKey = list.find(key);
+    return foundKey ? foundKey.value : undefined;
+  }
 }
