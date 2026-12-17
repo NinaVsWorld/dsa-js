@@ -96,6 +96,22 @@ class HashMap {
   }
 
   clear() {
-    
+    this.buckets.fill(null);
+    this.entries = 0;
+  }
+
+  keys() {
+    const keysArr = [];
+    for (const bucket of this.buckets) {
+      if (bucket === null) continue;
+
+      // loop thru bucket list
+      let current = bucket._head;
+      while (current !== null) {
+        keysArr.push(current.key);
+        current = current.next;
+      }
+    }
+    return keysArr;
   }
 }
