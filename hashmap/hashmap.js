@@ -1,11 +1,11 @@
-import { HashList } from "./hashlist";
+import { HashList } from "./hashlist.js";
 
-class HashMap {
+export class HashMap {
   constructor() {
     this.loadFactor = 0.75;
     this.capacity = 16;
     this.buckets = new Array(this.capacity).fill(null);
-    this.entries = 0;
+    this.numOfEntries = 0;
   }
 
   // takes a string key
@@ -36,7 +36,7 @@ class HashMap {
       const list = new HashList();
       list.append(key, value);
       this.buckets[index] = list;
-      this.entries++;
+      this.numOfEntries++;
     }
 
     // case 2: bucket isn't null
@@ -51,7 +51,7 @@ class HashMap {
         foundKey.value = value;
       } else {
         list.append(key, value);
-        this.entries++;
+        this.numOfEntries++;
       }
     }
 
@@ -158,14 +158,14 @@ class HashMap {
             this.buckets[index] = null;
           }
 
-          this.entries--;
+          this.numOfEntries--;
           return true;
         }
 
         // not first node
         before.next = current.next;
         current.next = null;
-        this.entries--;
+        this.numOfEntries--;
         return true;
       }
       before = current;
@@ -175,12 +175,12 @@ class HashMap {
   }
 
   length() {
-    return this.entries;
+    return this.numOfEntries;
   }
 
   clear() {
     this.buckets.fill(null);
-    this.entries = 0;
+    this.numOfEntries = 0;
   }
 
   keys() {
