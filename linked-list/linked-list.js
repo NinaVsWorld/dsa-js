@@ -17,7 +17,6 @@ export class LinkedList {
       const newNode = new Node();
       newNode.value = value;
       this._head = newNode;
-      return;
     } else {
       // traversal pointer; must always keep track of the "true" head
       let current = this._head;
