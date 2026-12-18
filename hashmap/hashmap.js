@@ -27,13 +27,12 @@ class HashMap {
     // has the key to determine the bucket
     const index = this.hash(key);
 
-    if (index < 0 || index >= buckets.length) {
+    if (index < 0 || index >= this.buckets.length) {
       throw new Error("Trying to access index out of bounds");
     }
 
     // case 1: the bucket is null
     if (this.buckets[index] === null) {
-      // create a new linked list and append
       const list = new HashList();
       list.append(key, value);
       this.buckets[index] = list;
@@ -42,9 +41,10 @@ class HashMap {
 
     // case 2: bucket isn't null
     else {
-      const list = this.buckets[index];
+      const head = this.buckets[index];
       // find the key in the linked list
       const foundKey = list.find(key);
+
       // if key is already in the hashmap, overwrite the old value with a new one
       if (foundKey) {
         foundKey.value = value;
@@ -60,7 +60,7 @@ class HashMap {
   get(key) {
     const index = this.hash(key);
 
-    if (index < 0 || index >= buckets.length) {
+    if (index < 0 || index >= this.buckets.length) {
       throw new Error("Trying to access index out of bounds");
     }
 
@@ -76,7 +76,7 @@ class HashMap {
   has(key) {
     const index = this.hash(key);
 
-    if (index < 0 || index >= buckets.length) {
+    if (index < 0 || index >= this.buckets.length) {
       throw new Error("Trying to access index out of bounds");
     }
 
@@ -89,7 +89,47 @@ class HashMap {
     return foundKey ? true : false;
   }
 
-  // remove(key)
+  remove(key) {
+    const index = this.hash(key);
+
+    if (index < 0 || index >= this.buckets.length) {
+      throw new Error("Trying to access index out of bounds");
+    }
+
+    // case 1: bucket is null
+    if (this.buckets[index] === null) return false;
+
+    // case 2: bucket isn't null
+    const list = this.buckets[index];
+    let before = null;
+    let current = list._head;
+
+    while (current !== null) {
+      if (current.key === key) {
+        // case: first node
+        if (!before) {
+          list._head = current.next;
+
+          // if only one entry
+          if (list._head === null) {
+            this.buckets[index] = null;
+          }
+
+          this.entries--;
+          return true;
+        }
+
+        // not first node
+        before.next = current.next;
+        current.next = null;
+        this.entries--;
+        return true;
+      }
+      before = current;
+      current = current.next;
+    }
+    return false;
+  }
 
   length() {
     return this.entries;
