@@ -7,3 +7,7 @@
 ## Linked List
 
 - Single-Linked Lists - CS50 Shorts [https://www.youtube.com/watch?v=zQI3FyWm144](url)
+
+## HashMap
+
+- Hash Tables - CS50 Shorts [https://www.youtube.com/watch?v=nvzVHwrrub0](url)
