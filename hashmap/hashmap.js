@@ -41,7 +41,8 @@ class HashMap {
 
     // case 2: bucket isn't null
     else {
-      const head = this.buckets[index];
+      const list = this.buckets[index];
+
       // find the key in the linked list
       const foundKey = list.find(key);
 
@@ -55,6 +56,48 @@ class HashMap {
     }
 
     // handle resizing later
+    const resizeFactor = this.capacity * this.loadFactor;
+    if (this.entries > resizeFactor) {
+      // grow the hashmap (write a helper function)
+      this.grow();
+    }
+  }
+
+  grow() {
+    // double the capacity
+    this.capacity = this.capacity * 2;
+    const oldBuckets = this.buckets;
+    this.buckets = new Array(this.capacity).fill(null);
+
+    // loop thru every bucket in the current buckets array and rehash to newBuckets
+    for (const bucket of oldBuckets) {
+      if (bucket === null) continue;
+
+      let current = bucket._head;
+      while (current !== null) {
+        const index = this.hash(current.key);
+
+        if (index < 0 || index >= this.buckets.length) {
+          throw new Error("Trying to access index out of bounds");
+        }
+
+        // insert into new bucket
+        // case 1: bucket is null
+        if (this.buckets[index] === null) {
+          const list = new HashList();
+          list.append(current.key, current.value);
+          this.buckets[index] = list;
+        }
+
+        // case 2: bucket isn't null
+        else {
+          const list = this.buckets[index];
+          list.append(current.key, current.value);
+        }
+
+        current = current.next;
+      }
+    }
   }
 
   get(key) {
