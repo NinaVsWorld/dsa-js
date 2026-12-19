@@ -180,6 +180,24 @@ class Tree {
     this.#postOrderForEachHelper(cb, root.right);
     cb(root.data);
   }
+
+  height(value) {
+    if (!this.includes(value)) return;
+    this.#heightHelper(value, this.root);
+  }
+
+  #heightHelper(value, root) {
+    if (root === null) return 0;
+    if (root.data == value) return 1;
+
+    return (
+      1 +
+      Math.max(
+        this.#heightHelper(value, root.left),
+        this.#heightHelper(value, root.right),
+      )
+    );
+  }
 }
 
 // testing
