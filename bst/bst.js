@@ -105,6 +105,35 @@ class Tree {
     }
     return current;
   }
+
+  levelOrderForEach(callback) {
+    if (this.levelOrderForEach.arguments.length === 0) {
+      throw new Error("Callback function is required.");
+    }
+
+    this.#levelOrderForEachHelper(callback, this.root);
+  }
+
+  // BFS
+  #levelOrderForEachHelper(cb, root) {
+    if (root === null) return;
+    const queue = [];
+    queue.push(root);
+
+    while (queue.length > 0) {
+      const node = queue.shift();
+      cb(node.data);
+
+      // push node's children into queue
+      if (node.left !== null) {
+        queue.push(node.left);
+      }
+
+      if (node.right !== null) {
+        queue.push(node.right);
+      }
+    }
+  }
 }
 
 // testing
