@@ -200,7 +200,47 @@ class Tree {
     }
   }
 
-  height(value) {}
+  height(value) {
+    const foundNode = this.#findNode(value, this.root);
+    if (foundNode === undefined) return;
+    return this.#heightHelper(foundNode);
+  }
+
+  #findNode(value, root) {
+    if (root === null) return;
+    if (root.data === value) return root;
+
+    if (value < root.data) {
+      return this.#findNode(value, root.left);
+    }
+
+    if (value > root.data) {
+      return this.#findNode(value, root.right);
+    }
+  }
+
+  #heightHelper(foundRoot) {
+    // leaf node
+    if (foundRoot.left === null && foundRoot.right === null) return 0;
+
+    // 1 subtree
+    if (foundRoot.left === null && foundRoot.right !== null) {
+      return 1 + this.#heightHelper(foundRoot.right);
+    }
+
+    if (foundRoot.right === null && foundRoot.left !== null) {
+      return 1 + this.#heightHelper(foundRoot.left);
+    }
+
+    // 2 subtrees
+    return (
+      1 +
+      Math.max(
+        this.#heightHelper(foundRoot.left),
+        this.#heightHelper(foundRoot.right),
+      )
+    );
+  }
 }
 
 // testing
