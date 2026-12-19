@@ -181,23 +181,26 @@ class Tree {
     cb(root.data);
   }
 
-  height(value) {
-    if (!this.includes(value)) return;
-    this.#heightHelper(value, this.root);
+  depth(value) {
+    return this.#depthHelper(value, this.root);
   }
 
-  #heightHelper(value, root) {
-    if (root === null) return 0;
-    if (root.data == value) return 1;
+  #depthHelper(value, root, counter = 0) {
+    if (root === null) return;
+    if (root.data === value) return counter;
 
-    return (
-      1 +
-      Math.max(
-        this.#heightHelper(value, root.left),
-        this.#heightHelper(value, root.right),
-      )
-    );
+    if (value < root.data) {
+      counter++;
+      return this.#depthHelper(value, root.left, counter);
+    }
+
+    if (value > root.data) {
+      counter++;
+      return this.#depthHelper(value, root.right, counter);
+    }
   }
+
+  height(value) {}
 }
 
 // testing
