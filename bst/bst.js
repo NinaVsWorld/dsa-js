@@ -150,6 +150,21 @@ class Tree {
     this.#preOrderForEachHelper(cb, root.left);
     this.#preOrderForEachHelper(cb, root.right);
   }
+
+  inOrderForEach(callback) {
+    if (this.inOrderForEach.arguments.length === 0) {
+      throw new Error("Callback function required.");
+    }
+
+    this.#inOrderForEachHelper(callback, this.root);
+  }
+
+  #inOrderForEachHelper(cb, root) {
+    if (root === null) return;
+    this.#inOrderForEachHelper(cb, root.left);
+    cb(root.data);
+    this.#inOrderForEachHelper(cb, root.right);
+  }
 }
 
 // testing
