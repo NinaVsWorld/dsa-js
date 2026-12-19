@@ -134,6 +134,22 @@ class Tree {
       }
     }
   }
+
+  // DFS
+  preOrderForEach(callback) {
+    if (this.preOrderForEach.arguments.length === 0) {
+      throw new Error("Callback function required.");
+    }
+
+    this.#preOrderForEachHelper(callback, this.root);
+  }
+
+  #preOrderForEachHelper(cb, root) {
+    if (root == null) return;
+    cb(root.data);
+    this.#preOrderForEachHelper(cb, root.left);
+    this.#preOrderForEachHelper(cb, root.right);
+  }
 }
 
 // testing
