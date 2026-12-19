@@ -50,10 +50,32 @@ class Tree {
       return this.#includesHelper(node.right, value);
     }
   }
+
+  insert(value) {
+    return this.#insertHelper(this.root, value);
+  }
+
+  #insertHelper(root, value) {
+    if (root === null) {
+      return new Node(value);
+    }
+
+    if (root.data === value) return root;
+
+    if (value < root.data) {
+      root.left = this.#insertHelper(root.left, value);
+    }
+
+    if (value > root.data) {
+      root.right = this.#insertHelper(root.right, value);
+    }
+
+    return root;
+  }
 }
 
 // testing
-const tree = new Tree([1, 7, 4, 23, 8, 9, 4, 3, 5, 7, 9, 67, 6345, 324]);
+const tree = new Tree([1, 2, 3]);
 
 const prettyPrint = (node, prefix = "", isLeft = true) => {
   if (node === null || node === undefined) {
@@ -65,5 +87,5 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
   prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
 };
 
+tree.insert(4);
 prettyPrint(tree.root);
-console.log(tree.includes(8));
