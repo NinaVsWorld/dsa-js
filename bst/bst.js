@@ -23,7 +23,7 @@ class Tree {
 
   #buildTreeHelper(arr, start, end) {
     if (start > end) return null;
-    const mid = Math.floor((start + end) / 2);
+    const mid = Math.round((start + end) / 2);
     const treeRoot = new Node(arr[mid]);
 
     // recursively set left and right subtrees of treeRoot
@@ -72,10 +72,43 @@ class Tree {
 
     return root;
   }
+
+  deleteItem(value) {
+    return this.#deleteItemHelper(this.root, value);
+  }
+
+  #deleteItemHelper(root, value) {
+    if (root === null) return root;
+
+    if (value < root.data) {
+      root.left = this.#deleteItemHelper(root.left, value);
+    } else if (value > root.data) {
+      root.right = this.#deleteItemHelper(root.right, value);
+    } else {
+      // if root has 0 or 1 child
+      if (root.left === null) return root.right;
+      if (root.right === null) return root.left;
+
+      // if root has two children
+      const successor = this.#getSucessor(root);
+      // swap the root with its sucessor
+      root.data = successor.data;
+      root.right = this.#deleteItemHelper(root.right, root.data);
+    }
+    return root;
+  }
+
+  #getSucessor(current) {
+    current = current.right;
+    while (current !== null && current.left !== null) {
+      current = current.left;
+    }
+    return current;
+  }
 }
 
 // testing
-const tree = new Tree([1, 2, 3]);
+const tree = new Tree([50, 30, 70, 20, 40, 60, 80]);
 
 const prettyPrint = (node, prefix = "", isLeft = true) => {
   if (node === null || node === undefined) {
@@ -87,5 +120,5 @@ const prettyPrint = (node, prefix = "", isLeft = true) => {
   prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
 };
 
-tree.insert(4);
+tree.deleteItem(50);
 prettyPrint(tree.root);
