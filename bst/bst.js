@@ -241,6 +241,32 @@ class Tree {
       )
     );
   }
+
+  isBalanced() {
+    return this.#isBalancedHelper(this.root);
+  }
+
+  #isBalancedHelper(root) {
+    if (root === null) return true;
+
+    const lheight = this.#treeHeight(root.left);
+    const rheight = this.#treeHeight(root.right);
+
+    // compare heights of left and right subtrees
+    if (Math.abs(lheight - rheight) > 1) return false;
+
+    // if current node is balanced, recurse on children
+    return (
+      this.#isBalancedHelper(root.left) && this.#isBalancedHelper(root.right)
+    );
+  }
+
+  #treeHeight(root) {
+    if (root === null) return 0;
+    return (
+      1 + Math.max(this.#treeHeight(root.left), this.#treeHeight(root.right))
+    );
+  }
 }
 
 // testing
