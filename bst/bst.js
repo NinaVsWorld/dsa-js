@@ -267,6 +267,13 @@ class Tree {
       1 + Math.max(this.#treeHeight(root.left), this.#treeHeight(root.right))
     );
   }
+
+  rebalance() {
+    const arr = [];
+    const cb = (value) => arr.push(value);
+    this.inOrderForEach(cb, this.root);
+    this.root = this.#buildTree(arr);
+  }
 }
 
 // testing
