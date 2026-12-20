@@ -6,7 +6,7 @@ class Node {
   }
 }
 
-class Tree {
+export class Tree {
   constructor(arr) {
     this.root = this.#buildTree(arr);
   }
@@ -107,7 +107,7 @@ class Tree {
   }
 
   levelOrderForEach(callback) {
-    if (this.levelOrderForEach.arguments.length === 0) {
+    if (callback === undefined) {
       throw new Error("Callback function is required.");
     }
 
@@ -137,7 +137,7 @@ class Tree {
 
   // DFS
   preOrderForEach(callback) {
-    if (this.preOrderForEach.arguments.length === 0) {
+    if (callback === undefined) {
       throw new Error("Callback function required.");
     }
 
@@ -152,7 +152,7 @@ class Tree {
   }
 
   inOrderForEach(callback) {
-    if (this.inOrderForEach.arguments.length === 0) {
+    if (callback === undefined) {
       throw new Error("Callback function required.");
     }
 
@@ -167,7 +167,7 @@ class Tree {
   }
 
   postOrderForEach(callback) {
-    if (this.postOrderForEach.arguments.length === 0) {
+    if (callback === undefined) {
       throw new Error("Callback function required.");
     }
 
@@ -275,19 +275,3 @@ class Tree {
     this.root = this.#buildTree(arr);
   }
 }
-
-// testing
-const tree = new Tree([50, 30, 70, 20, 40, 60, 80]);
-
-const prettyPrint = (node, prefix = "", isLeft = true) => {
-  if (node === null || node === undefined) {
-    return;
-  }
-
-  prettyPrint(node.right, `${prefix}${isLeft ? "│   " : "    "}`, false);
-  console.log(`${prefix}${isLeft ? "└── " : "┌── "}${node.data}`);
-  prettyPrint(node.left, `${prefix}${isLeft ? "    " : "│   "}`, true);
-};
-
-tree.deleteItem(50);
-prettyPrint(tree.root);
