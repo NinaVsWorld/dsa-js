@@ -53,6 +53,13 @@ function buildPath(map, coord) {
   return path.reverse();
 }
 
+function printPath(path) {
+  console.log(`You made it in ${path.length} moves. Here is your path:`);
+  for (const node of path) {
+    console.log(` => [${node}]`);
+  }
+}
+
 function knightMoves(start, end) {
   const path = new Map();
   const visited = [];
@@ -82,3 +89,11 @@ function knightMoves(start, end) {
     }
   }
 }
+
+// printing paths
+printPath(knightMoves([0, 0], [1, 2]));
+printPath(knightMoves([0, 0], [3, 3]));
+printPath(knightMoves([3, 3], [0, 0]));
+printPath(knightMoves([0, 0], [7, 7]));
+printPath(knightMoves([3, 3], [4, 3]));
+printPath(knightMoves([3, 3], [3, 3]));
