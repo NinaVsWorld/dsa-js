@@ -40,10 +40,25 @@ function visitedIncludes(coord, visited) {
   return false;
 }
 
+function buildPath(map, coord) {
+  const path = [];
+  path.push(coord);
+  let curr = map.get(JSON.stringify(coord));
+
+  while (curr !== undefined) {
+    const next = JSON.parse(curr);
+    path.push(next);
+    curr = map.get(JSON.stringify(next));
+  }
+  return path.reverse();
+}
+
 function knightMoves(start, end) {
   const path = new Map();
   const visited = [];
   const queue = [];
+
+  visited.push(start);
   queue.push(start);
 
   while (queue.length > 0) {
@@ -51,20 +66,19 @@ function knightMoves(start, end) {
 
     // return path if curr == end
     if (coordsIsEqual(curr, end)) {
-      // return path
+      return buildPath(path, curr);
     }
 
     const neighbours = getValidMoves(curr);
     for (let i = 0; i < neighbours.length; i++) {
-      // if neigbours[i] is not in visited, add it to visited
+      // if neigbours[i] is not in visited, add to relevant queues
       const next = neighbours[i];
       if (!visitedIncludes(next, visited)) {
         visited.push(next);
-        path.set(next, curr);
+        // stringify for easy object comparison
+        path.set(JSON.stringify(next), JSON.stringify(curr));
         queue.push(next);
       }
     }
   }
 }
-
-console.log(coordsIsEqual([1, 2], [1, 3]));
