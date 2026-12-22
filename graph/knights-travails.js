@@ -24,3 +24,47 @@ function getValidMoves([x, y]) {
   }
   return result;
 }
+
+function coordsIsEqual(coord1, coord2) {
+  if (coord1.length !== coord2.length) return false;
+  for (let i = 0; i < coord1.length; i++) {
+    if (coord1[i] !== coord2[i]) return false;
+  }
+  return true;
+}
+
+function visitedIncludes(coord, visited) {
+  for (const node of visited) {
+    if (coordsIsEqual(coord, node)) return true;
+  }
+  return false;
+}
+
+function knightMoves(start, end) {
+  const path = new Map();
+  const visited = [];
+  const queue = [];
+  queue.push(start);
+
+  while (queue.length > 0) {
+    const curr = queue.shift();
+
+    // return path if curr == end
+    if (coordsIsEqual(curr, end)) {
+      // return path
+    }
+
+    const neighbours = getValidMoves(curr);
+    for (let i = 0; i < neighbours.length; i++) {
+      // if neigbours[i] is not in visited, add it to visited
+      const next = neighbours[i];
+      if (!visitedIncludes(next, visited)) {
+        visited.push(next);
+        path.set(next, curr);
+        queue.push(next);
+      }
+    }
+  }
+}
+
+console.log(coordsIsEqual([1, 2], [1, 3]));
